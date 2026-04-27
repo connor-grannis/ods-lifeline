@@ -1,0 +1,30 @@
+.env
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+dist/
+*.egg-info/
+
+# Data — never commit PHI
+data/*
+!data/README.md
+
+# Virtual environments
+.venv/
+
+# R project files
+.Rproj.user/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Notebooks output
+notebooks/**/.ipynb_checkpoints/
+
+# MLflow
+mlruns/
+mlartifacts/

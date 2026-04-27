@@ -1,0 +1,11 @@
+survival:
+  xgb_aft:
+    enabled: true
+    objective: survival:aft
+    aft_loss_distribution: normal
+    learning_rate: 0.05
+    n_estimators: 500
+    max_depth: 6
+    early_stopping_rounds: 50
+  deep_hit:
+    enabled: false           # enable when data > 10k patients

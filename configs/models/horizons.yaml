@@ -1,0 +1,8 @@
+# Binary classification heads at fixed horizons (complement to survival model)
+horizons:
+  - days: 90
+    threshold: 0.15          # risk score cutoff for "high risk" flag
+  - days: 180
+    threshold: 0.25
+  - days: 365
+    threshold: 0.35

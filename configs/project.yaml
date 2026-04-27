@@ -1,0 +1,23 @@
+project:
+  name: lifeline
+  version: "0.1.0"
+  random_seed: 42
+
+paths:
+  data_root: ${DATA_ROOT:-./data}
+  artifact_root: ${ARTIFACT_ROOT:-./data/artifacts}
+  external: ${paths.data_root}/external
+  interim: ${paths.data_root}/interim
+  processed: ${paths.data_root}/processed
+
+ids:
+  patient_id_col: patient_id
+  listing_id_col: listing_id
+  event_time_col: days_on_waitlist
+  event_col: death_on_waitlist   # 1 = died, 0 = censored
+
+cohort:
+  organ: kidney                  # kidney | liver | heart | lung
+  listing_start: "2015-01-01"
+  listing_end: "2023-12-31"
+  min_age: 18

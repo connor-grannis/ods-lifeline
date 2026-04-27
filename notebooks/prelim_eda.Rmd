@@ -1,0 +1,37 @@
+---
+title: "Untitled"
+author: "connorgrannis"
+date: "2026-04-21"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+```{r}
+library(tidyverse)
+```
+
+```{r}
+df <- read_csv("/Users/cxg042/Documents/lifeline_organ_transplant/lifeline/data/lifeline.csv",
+               show_col_types = FALSE)
+
+datetime_cols <- c("admission", "extubation", "death", "crossclamp", "authorization")
+
+for (col in datetime_cols) {
+  src <- paste0(col, "_date_time")
+  df <- df |>
+    mutate(
+      !!paste0(col, "_date") := as.Date(.data[[src]]),
+      !!paste0(col, "_time") := format(as.POSIXct(.data[[src]]), "%H:%M:%S")
+    ) |>
+    select(-all_of(src))
+}
+
+df
+
+glimpse(df)
+```
+

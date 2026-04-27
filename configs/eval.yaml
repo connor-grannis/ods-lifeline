@@ -1,0 +1,25 @@
+metrics:
+  survival:
+    - c_index
+    - integrated_brier_score
+    - time_dependent_auc
+  horizon:
+    - auroc
+    - auprc
+    - calibration_ece
+    - net_benefit
+
+subgroup_slices:
+  - col: age_group
+    bins: [18, 40, 60, 75, 999]
+    labels: [18-39, 40-59, 60-74, 75+]
+  - col: sex
+  - col: race_ethnicity
+  - col: diagnosis_group
+  - col: blood_type
+
+thresholds:
+  min_c_index: 0.70
+  max_brier_score: 0.20
+  max_ece: 0.05
+  min_subgroup_auroc: 0.65    # fairness floor

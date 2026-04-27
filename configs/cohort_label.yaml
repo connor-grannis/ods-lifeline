@@ -1,0 +1,24 @@
+cohort:
+  inclusion:
+    - listed_for_transplant: true
+    - age_at_listing: {min: 18}
+  exclusion:
+    - prior_transplant: true
+    - multi_organ_listing: true   # revisit for v2
+
+label:
+  event: death_on_waitlist
+  # Timestamp precedence (first non-null wins)
+  death_timestamp_cols:
+    - death_date_ehr
+    - death_date_registry
+    - death_date_ssdi
+  censor_timestamp_cols:
+    - transplant_date
+    - removal_date
+    - last_follow_up_date
+  max_follow_up_days: 1825        # 5 years
+
+  # Label reliability: flag if death source is single-source only
+  reliability_flag: true
+  min_sources_for_high_confidence: 2

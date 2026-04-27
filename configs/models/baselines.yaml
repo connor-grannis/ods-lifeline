@@ -1,0 +1,11 @@
+baselines:
+  kaplan_meier:
+    enabled: true
+  cox_ph:
+    enabled: true
+    penalizer: 0.1
+  random_survival_forest:
+    enabled: true
+    n_estimators: 100
+    min_samples_leaf: 15
+    random_state: ${project.random_seed}

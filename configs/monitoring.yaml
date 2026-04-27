@@ -1,0 +1,23 @@
+drift:
+  reference_window_days: 90
+  detection_window_days: 30
+  checks:
+    - type: data_drift
+      backend: evidently
+      features: all
+      threshold: 0.1          # Jensen-Shannon divergence
+    - type: prediction_drift
+      threshold: 0.05
+    - type: missing_rate
+      max_missing_delta: 0.10
+
+alerts:
+  channels:
+    - type: log              # always log
+    - type: email            # configure in .env
+      recipients: []
+  trigger_on:
+    - data_drift_detected
+    - prediction_drift_detected
+    - missing_rate_exceeded
+    - c_index_degradation     # vs. baseline stored in registry

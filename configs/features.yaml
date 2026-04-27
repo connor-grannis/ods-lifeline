@@ -1,0 +1,35 @@
+windows:
+  # All windows are relative to prediction_date (listing date by default)
+  short_term: 30    # days
+  medium_term: 180
+  long_term: 365
+
+aggregations:
+  lab_values: [last, mean, min, max, trend_slope]
+  vitals: [last, mean, std]
+  diagnoses: [count, any]
+
+leakage_rules:
+  # Features whose availability date must be BEFORE prediction_date
+  strict_cutoff: true
+  forbidden_cols:
+    - transplant_date
+    - death_date_ehr
+    - death_date_registry
+    - removal_reason
+  # Columns allowed only if their timestamp < prediction_date
+  timestamp_gated:
+    - lab_results
+    - vitals
+    - medications
+
+feature_sets:
+  baseline:
+    - demographics
+    - diagnosis_at_listing
+    - labs_at_listing
+  extended:
+    - baseline
+    - longitudinal_labs
+    - longitudinal_vitals
+    - comorbidity_scores
